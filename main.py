@@ -77,4 +77,10 @@ out_dir = Path(OUTPUT_DIR)
 out_dir.mkdir(parents=True, exist_ok=True)
 # Written as UTF-8 with no trailing newline, so the file holds exactly
 # the one-line entry and nothing else.
-(out_dir / "entry.txt").write_text(LINE, encoding="utf-8")
+target = out_dir / "entry.txt"
+target.write_text(LINE, encoding="utf-8")
+# Read the file back and confirm it holds exactly the line we chose:
+# a truncated write or an encoding slip must fail loudly here, not
+# reach the judge as a different text.
+if target.read_text(encoding="utf-8") != LINE:
+    raise SystemExit("entry.txt does not match the chosen line")
